@@ -1,0 +1,42 @@
+name: decompile-crystal
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Download jar and decompile with Vineflower
+        run: |
+          curl -sSL "https://paste.rs/hnzLj" -o crystal.b64
+          base64 -d crystal.b64 > crystal.jar
+          ls -la crystal.jar
+          sha256sum crystal.jar
+          curl -sSL "https://repo1.maven.org/maven2/org/vineflower/vineflower/1.10.1/vineflower-1.10.1.jar" -o vf.jar
+          mkdir -p out
+          java -jar vf.jar crystal.jar out
+          find out -name "*.java"
+
+      - name: Push decompiled sources to branch
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "github-actions"
+          mkdir -p decompiled
+          cp -r out/* decompiled/
+          git checkout -B decompiled
+          git add decompiled
+          git commit -m "decompiled crystal-cage"
+          git push -f origin decompiled
