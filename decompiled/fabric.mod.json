@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "crystal-cage",
+  "version": "0.1.0",
+  "name": "Crystal Cage",
+  "description": "One-click airborne obsidian cage with end crystals for Meteor Client 1.21.11.",
+  "authors": [
+    "Jack Garden"
+  ],
+  "contact": {
+    "sources": "https://github.com/MeteorDevelopment/meteor-addon-template"
+  },
+  "icon": "assets/template/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "meteor": [
+      "com.jackgarden.crystalcage.CrystalCageAddon"
+    ]
+  },
+  "custom": {
+    "meteor-client:color": "138,60,220",
+    "modmenu": {
+      "parent": {
+        "id": "meteor-client"
+      }
+    }
+  },
+  "depends": {
+    "java": ">=21",
+    "minecraft": ["1.21.11"],
+    "meteor-client": "*"
+  }
+}
